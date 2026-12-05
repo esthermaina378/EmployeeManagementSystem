@@ -1,0 +1,5 @@
+com\employee\employeemanagementsystem\JakartaRestConfiguration.class
+com\employee\model\Employee.class
+com\employee\bean\EmployeeBean.class
+com\employee\employeemanagementsystem\resources\JakartaEE10Resource.class
+com\employee\dao\EmployeeDAO.class

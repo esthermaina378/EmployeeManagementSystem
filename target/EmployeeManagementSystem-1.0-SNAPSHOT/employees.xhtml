@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="primefaces">
+
+<h:head>
+    <title>Employee Management System</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .heading {
+            color: #23436b;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+    </style>
+</h:head>
+
+<h:body>
+
+<div class="container">
+
+    <h1 class="heading">Employee Management System</h1>
+
+    <h:form id="employeeForm">
+
+        <p:messages id="messages" showDetail="true"
+                    closable="true" />
+
+        <p:panel header="Employee Details">
+
+            <p:panelGrid columns="2" layout="grid"
+                         styleClass="ui-fluid">
+
+                <p:outputLabel for="name" value="Employee Name:"/>
+                <p:inputText id="name"
+                             value="#{employeeBean.employee.name}"
+                             required="true"
+                             requiredMessage="Enter employee name"/>
+
+                <p:outputLabel for="email" value="Email:"/>
+                <p:inputText id="email"
+                             value="#{employeeBean.employee.email}"
+                             required="true"/>
+
+                <p:outputLabel for="department" value="Department:"/>
+                <p:inputText id="department"
+                             value="#{employeeBean.employee.department}"
+                             required="true"/>
+
+                <p:outputLabel for="position" value="Position:"/>
+                <p:inputText id="position"
+                             value="#{employeeBean.employee.position}"
+                             required="true"/>
+
+                <p:outputLabel for="salary" value="Salary:"/>
+                <p:inputNumber id="salary"
+                               value="#{employeeBean.employee.salary}"
+                               decimalPlaces="2"
+                               required="true"/>
+            </p:panelGrid>
+
+            <br/>
+
+            <p:commandButton value="Save Employee"
+                             icon="pi pi-save"
+                             action="#{employeeBean.saveEmployee}"
+                             update="employeeForm"
+                             style="margin-right:10px"/>
+
+            <p:commandButton value="Clear"
+                             icon="pi pi-refresh"
+                             action="#{employeeBean.clearForm}"
+                             update="employeeForm"
+                             styleClass="ui-button-secondary"
+                             process="@this"/>
+
+        </p:panel>
+
+        <br/>
+
+        <p:panel header="All Employees">
+
+            <p:dataTable id="employeeTable"
+                         value="#{employeeBean.employees}"
+                         var="emp"
+                         emptyMessage="No employees found">
+
+                <p:column headerText="ID">
+                    <h:outputText value="#{emp.id}"/>
+                </p:column>
+
+                <p:column headerText="Name">
+                    <h:outputText value="#{emp.name}"/>
+                </p:column>
+
+                <p:column headerText="Email">
+                    <h:outputText value="#{emp.email}"/>
+                </p:column>
+
+                <p:column headerText="Department">
+                    <h:outputText value="#{emp.department}"/>
+                </p:column>
+
+                <p:column headerText="Position">
+                    <h:outputText value="#{emp.position}"/>
+                </p:column>
+
+                <p:column headerText="Salary">
+                    <h:outputText value="#{emp.salary}">
+                        <f:convertNumber type="number"
+                                         minFractionDigits="2"/>
+                    </h:outputText>
+                </p:column>
+
+                <p:column headerText="Actions">
+
+                    <p:commandButton value="Edit"
+                                     icon="pi pi-pencil"
+                                     action="#{employeeBean.editEmployee(emp)}"
+                                     update="employeeForm"
+                                     styleClass="ui-button-warning"
+                                     process="@this"/>
+
+                    <p:commandButton value="Delete"
+                                     icon="pi pi-trash"
+                                     action="#{employeeBean.deleteEmployee(emp.id)}"
+                                     update="employeeForm"
+                                     styleClass="ui-button-danger"
+                                     process="@this"
+                                     onclick="return confirm('Delete this employee?');"/>
+
+                </p:column>
+
+            </p:dataTable>
+
+        </p:panel>
+
+    </h:form>
+
+</div>
+
+</h:body>
+</html>
